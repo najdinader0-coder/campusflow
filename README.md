@@ -4,6 +4,23 @@
 
 CampusFlow lets students discover campus stores, configure print jobs, place simulated delivery orders, track them against delivery windows, and manage a local demo wallet. It is designed as a software-engineering portfolio project: the UI, sample data, architecture, and business rules are independently implemented for this repository.
 
+## Screenshots
+
+|                                                                       |                                                                   |
+| --------------------------------------------------------------------- | ----------------------------------------------------------------- |
+| ![CampusFlow welcome screen](docs/screenshots/welcome.png)            | ![CampusFlow login screen](docs/screenshots/login.png)            |
+| **Welcome** — original campus-commerce introduction.                  | **Login** — local demonstration account access.                   |
+| ![CampusFlow home screen](docs/screenshots/home.png)                  | ![CampusFlow store menu](docs/screenshots/store-menu.png)         |
+| **Home** — store discovery, availability, wallet, and search.         | **Store Menu** — catalog browsing and stock visibility.           |
+| ![CampusFlow product details](docs/screenshots/product-details.png)   | ![CampusFlow print configuration](docs/screenshots/printing.png)  |
+| **Product Details** — options, live price, quantity, and cart action. | **Print Lab** — configured color printing with live pricing.      |
+| ![CampusFlow cart](docs/screenshots/cart.png)                         | ![CampusFlow checkout](docs/screenshots/checkout.png)             |
+| **Cart** — one-store order summary and delivery total.                | **Checkout** — locations, delivery scheduling, and payment.       |
+| ![CampusFlow order tracking](docs/screenshots/order-tracking.png)     | ![CampusFlow orders history](docs/screenshots/orders-history.png) |
+| **Order Tracking** — scheduled delivery timeline and demo controls.   | **Orders History** — persisted order list and status filters.     |
+| ![CampusFlow wallet](docs/screenshots/wallet.png)                     | ![CampusFlow profile](docs/screenshots/profile.png)               |
+| **Wallet** — simulated balance and transactions.                      | **Profile** — account details and saved delivery locations.       |
+
 ## Highlights
 
 - Student registration, validation, persistent local sessions, and logout
@@ -37,10 +54,6 @@ src/
   types/         Domain and navigation TypeScript models
   __tests__/     Business-rule and persistence coverage
 ```
-
-## Screenshots
-
-Genuine screenshots have not been captured automatically in this environment. Follow [the capture guide](docs/screenshots/README.md) while running the app; save the resulting files in `docs/screenshots/` using the documented names. Screenshots must be captured from CampusFlow itself and must not be generated or borrowed from another project.
 
 ## Run locally
 
