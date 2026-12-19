@@ -1,0 +1,91 @@
+export type SessionUser = {
+  id: string;
+  name: string;
+  email: string;
+  studentId?: string;
+  phone?: string;
+  faculty?: string;
+};
+export type LocalAccount = SessionUser & { password: string; createdAt: string };
+export type StoreCategory = 'Coffee' | 'Food' | 'Essentials' | 'Printing';
+export type StoreHours = { open: number; close: number; closedDays?: number[] };
+export type ProductOption = { id: string; name: string; priceCents: number };
+export type Product = {
+  id: string;
+  storeId: string;
+  name: string;
+  description: string;
+  category: string;
+  priceCents: number;
+  stock: number;
+  imageUrl: string;
+  imageAlt: string;
+  options?: ProductOption[];
+  isService?: boolean;
+};
+export type CampusStore = {
+  id: string;
+  name: string;
+  category: StoreCategory;
+  description: string;
+  location: string;
+  eta: string;
+  rating: number;
+  accent: string;
+  imageUrl: string;
+  imageAlt: string;
+  hours: StoreHours;
+};
+export type PrintJobConfig = {
+  documentName: string;
+  pages: number;
+  copies: number;
+  color: boolean;
+  doubleSided: boolean;
+  binding: 'none' | 'staple' | 'spiral';
+};
+export type CartItem = {
+  productId: string;
+  quantity: number;
+  selectedOptionIds: string[];
+  note?: string;
+  unitPriceCents?: number;
+  printConfig?: PrintJobConfig;
+};
+export type Cart = { storeId: string | null; items: CartItem[] };
+export type PaymentMethod = 'wallet' | 'cash';
+export type DeliveryLocation = { id: string; building: string; room: string; label: string };
+export type WalletTransaction = {
+  id: string;
+  type: 'topup' | 'payment' | 'refund';
+  amountCents: number;
+  createdAt: string;
+  note: string;
+};
+export type OrderStatus = 'Received' | 'Preparing' | 'On the Way' | 'Delivered' | 'Cancelled';
+export type Order = {
+  id: string;
+  storeId: string;
+  items: CartItem[];
+  subtotalCents: number;
+  deliveryFeeCents: number;
+  totalCents: number;
+  location: DeliveryLocation;
+  slot: string;
+  deliveryDate: string;
+  paymentMethod: PaymentMethod;
+  status: OrderStatus;
+  createdAt: string;
+  rating?: number;
+  courierName: string;
+  inventoryRestored?: boolean;
+};
+export type Inventory = Record<string, number>;
+export type UserData = {
+  cart: Cart;
+  walletCents: number;
+  transactions: WalletTransaction[];
+  orders: Order[];
+  locations: DeliveryLocation[];
+};
+export type AppState = { hasSeenWelcome: boolean; user: SessionUser | null };
